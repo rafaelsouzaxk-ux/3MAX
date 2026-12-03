@@ -20,7 +20,7 @@ Projeto Android criado do zero como base nativa de um launcher gamer. Não reuti
 - O monitor mostra leituras disponíveis à aplicação, não mede FPS real de outros jogos nem temperatura de hardware.
 - Efeitos visuais atuam dentro do launcher; não aplicam shader global ao sistema ou a outros aplicativos.
 - Controles Wi-Fi/Bluetooth/brilho ainda não são alterados diretamente, pois Android restringe essas ações.
-- A imagem de conceito, se presente em `app/src/main/res/drawable-nodpi/nexus_concept.png`, é referência visual; a interface atual é desenhada nativamente.
+- A tela inicial usa a arte de conceito em `app/src/main/res/drawable-nodpi/nexus_concept.png` quando o recurso está presente; outras telas são nativas.
 
 ## Compilar pelo GitHub
 1. Crie um repositório novo.

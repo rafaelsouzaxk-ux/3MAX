@@ -106,8 +106,34 @@ public class MainActivity extends Activity {
     }
 
     private void homePage() {
-        View hero = new VoxelPanel(this);
-        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(-1, dp(172)); hp.setMargins(0,dp(12),0,dp(12));
+        FrameLayout hero = new FrameLayout(this);
+        hero.setBackground(round(0xFF06152E, 22, BLUE));
+        ImageView artwork = new ImageView(this);
+        try {
+            int artId = getResources().getIdentifier("nexus_concept", "drawable", getPackageName());
+            if (artId != 0) {
+                artwork.setImageResource(artId);
+                artwork.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                hero.addView(artwork, new FrameLayout.LayoutParams(-1, -1));
+            } else {
+                hero.addView(new VoxelPanel(this), new FrameLayout.LayoutParams(-1, -1));
+            }
+        } catch (Exception ignored) {
+            hero.addView(new VoxelPanel(this), new FrameLayout.LayoutParams(-1, -1));
+        }
+        View shade = new View(this);
+        shade.setBackground(new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{0xCC03132D, 0x2203132D, 0x0003132D}));
+        hero.addView(shade, new FrameLayout.LayoutParams(-1, -1));
+        LinearLayout heroText = new LinearLayout(this);
+        heroText.setOrientation(LinearLayout.VERTICAL);
+        heroText.setGravity(Gravity.BOTTOM);
+        heroText.setPadding(dp(14), dp(12), dp(12), dp(12));
+        heroText.addView(text("REBOOT YOUR", 21, WHITE, true));
+        heroText.addView(text("GAME UNIVERSE", 21, LIME, true));
+        heroText.addView(text("PLAY  •  CUSTOMIZE  •  EVOLVE", 10, WHITE, true));
+        hero.addView(heroText, new FrameLayout.LayoutParams(-1, -1));
+        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(-1, dp(220)); hp.setMargins(0,dp(12),0,dp(12));
         content.addView(hero,hp);
         TextView welcome = text("SEU UNIVERSO GAMER, DO SEU JEITO", 17, WHITE, true);
         content.addView(welcome);
@@ -188,7 +214,10 @@ public class MainActivity extends Activity {
             final int index=i;
             LinearLayout c=card(); c.setOrientation(LinearLayout.VERTICAL); c.setPadding(dp(14),dp(12),dp(14),dp(12));
             c.addView(text(names[i],15,LIME,true)); c.addView(text(desc[i],11,0xFFB8D3F5,false));
-            c.setOnClickListener(v->{getPreferences(0).edit().putInt("theme",index).apply(); Toast.makeText(this,names[index]+" aplicado",Toast.LENGTH_SHORT).show();});
+            c.setOnClickListener(v->{
+                getPreferences(0).edit().putInt("theme",index).apply();
+                Toast.makeText(this,names[index]+" salvo. Algumas paletas serão expandidas nas próximas versões.",Toast.LENGTH_SHORT).show();
+            });
             LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,dp(72));p.setMargins(0,dp(6),0,dp(6));content.addView(c,p);
         }
         content.addView(section("PAPEL DE PAREDE"));
